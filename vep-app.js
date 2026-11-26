@@ -1161,27 +1161,29 @@
       setHoldProgress(0);
     }
 
-    // Mercado Pago-style slide-to-confirm handlers for Palabra
+    // Mercado Pago-style slide-to-confirm handlers for Palabra (mouse + touch + pointer)
+    function getClientX(e) {
+      if (e.touches && e.touches.length > 0) return e.touches[0].clientX;
+      if (e.changedTouches && e.changedTouches.length > 0) return e.changedTouches[0].clientX;
+      return e.clientX;
+    }
+
     function onSlideStart(e) {
       if (palabraDone || slidingLiveRef.current) return;
-      if (e.currentTarget && e.pointerId != null && e.currentTarget.setPointerCapture) {
-        try {
-          e.currentTarget.setPointerCapture(e.pointerId);
-        } catch (err) {}
-      }
+      if (e.cancelable) e.preventDefault();
       slidingLiveRef.current = true;
-      slideStartXRef.current = e.clientX;
+      slideStartXRef.current = getClientX(e);
       setSliding(true);
     }
 
-    function onSlideMove(e) {
+    function updateSlideFromClientX(clientX) {
       if (!slidingLiveRef.current || palabraDone) return;
       const trackW = slideTrackRef.current ? slideTrackRef.current.clientWidth : 280;
-      const maxTravel = Math.max(120, trackW - 60);
-      const dx = Math.max(0, e.clientX - slideStartXRef.current);
+      const maxTravel = Math.max(110, trackW - 60);
+      const dx = Math.max(0, clientX - slideStartXRef.current);
       const p = Math.min(1, dx / maxTravel);
       setSlideProgress(p);
-      if (p >= 0.86) {
+      if (p >= 0.80) {
         completePalabra();
       }
     }
@@ -1192,6 +1194,30 @@
       setSliding(false);
       setSlideProgress(0);
     }
+
+    useEffect(() => {
+      if (!sliding) return;
+      const handleMove = (e) => {
+        if (!slidingLiveRef.current || palabraDone) return;
+        if (e.cancelable) e.preventDefault();
+        updateSlideFromClientX(getClientX(e));
+      };
+      const handleEnd = () => onSlideEnd();
+      window.addEventListener("pointermove", handleMove, { passive: false });
+      window.addEventListener("pointerup", handleEnd);
+      window.addEventListener("pointercancel", handleEnd);
+      window.addEventListener("touchmove", handleMove, { passive: false });
+      window.addEventListener("touchend", handleEnd);
+      window.addEventListener("touchcancel", handleEnd);
+      return () => {
+        window.removeEventListener("pointermove", handleMove);
+        window.removeEventListener("pointerup", handleEnd);
+        window.removeEventListener("pointercancel", handleEnd);
+        window.removeEventListener("touchmove", handleMove);
+        window.removeEventListener("touchend", handleEnd);
+        window.removeEventListener("touchcancel", handleEnd);
+      };
+    }, [sliding, palabraDone]);
 
     // Helper actions
     function startWork(workId) {
@@ -5715,9 +5741,7 @@
                       "div",
                       {
                         onPointerDown: onSlideStart,
-                        onPointerMove: onSlideMove,
-                        onPointerUp: onSlideEnd,
-                        onPointerCancel: onSlideEnd,
+                        onTouchStart: onSlideStart,
                         style: {
                           position: "absolute",
                           left: 4,
@@ -5732,6 +5756,9 @@
                           fontWeight: 700,
                           fontSize: 18,
                           cursor: "grab",
+                          touchAction: "none",
+                          userSelect: "none",
+                          WebkitUserSelect: "none",
                           boxShadow: "0 4px 12px rgba(0, 0, 0, 0.35)",
                           transform: `translateX(${(slideProgress * ((slideTrackRef.current?.clientWidth || 302) - 58)).toFixed(1)}px)`,
                           transition: sliding ? "none" : "transform 240ms cubic-bezier(.2,.8,.2,1)",
