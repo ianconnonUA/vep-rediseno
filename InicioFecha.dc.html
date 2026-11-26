@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Inicio en fecha especial</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg{flex:none}
+a{color:#5A3F86}a:hover{color:#251C36}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+.row:hover{background:#F6F4F8}
+</style>
+</helmet>
+<div class="sans" style="width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #F3F1F5; color: #251C36; display: flex; flex-direction: column; overflow-x: clip">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 52px 24px 0">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+      <span style="font-size: 15px; color: #6A6378">Lunes 2 de noviembre</span>
+      <a href="Inicio.dc.html" class="press" aria-label="Abrir perfil (sin cuenta)" style="display: grid; place-items: center; width: 44px; height: 44px; margin-right: -4px; text-decoration: none">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #E4DFEB; color: #5A3F86; display: grid; place-items: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+        </span>
+      </a>
+    </div>
+
+    <a href="InicioFecha.dc.html" class="press" style="margin-top: 8px; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 24px; background: #251C36; color: #FCFBFD; text-decoration: none">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #FCE3B0">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#F2A541"></path></svg>
+        Hoy es fecha especial
+      </span>
+      <span class="serif" style="font-size: 28px; line-height: 1.15; font-weight: 700">Conmemoración de todos los fieles difuntos</span>
+      <span style="display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: #CFC7DC">Qué hacer este día
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </span>
+    </a>
+
+    <h1 class="serif" style="margin: 32px 0 6px; font-size: 34px; line-height: 1.1; font-weight: 700">¿Qué obra hacés hoy?</h1>
+    <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.45; color: #6A6378">Hoy la Iglesia propone una obra propia.</p>
+
+    <div style="background: #FCFBFD; border-radius: 24px; overflow: hidden">
+      <a href="ObraDetalle.dc.html" class="press row" style="display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 14px 16px 14px 20px; color: #251C36; text-decoration: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5A3F86" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11"></path><path d="M10 21v-5h4v5"></path><path d="M12 4V1.5M11 2.5h2"></path></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Visitar una iglesia</span><span style="font-size: 15px; line-height: 1.4; color: #6A6378">Rezar el Padrenuestro y el Credo, o visitar un cementerio. Se aplica solo a los difuntos.</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A6378" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+
+    <p style="margin: 16px 4px 0; font-size: 13px; line-height: 1.45; color: #6A6378">Estás sin cuenta: tu ofrenda queda guardada mientras la app esté abierta y no suma racha.</p>
+  </div>
+
+  <nav aria-label="Secciones" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 80px; padding-bottom: 14px; background: #FCFBFD; border-top: 1px solid #E3DEEA">
+    <a href="InicioFecha.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #251C36; text-decoration: none; font-size: 13px; font-weight: 700">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#251C36"></path></svg>Inicio
+    </a>
+    <a href="InicioFecha.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6A6378; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendario
+    </a>
+    <a href="InicioFecha.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6A6378; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"></path></svg>Comunidad
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

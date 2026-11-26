@@ -1,0 +1,161 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Dar tu palabra</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg{flex:none}
+a{color:#FCE3B0}a:hover{color:#FCFBFD}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+.hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform 120ms ease-out}
+.hold:active{transform:scale(.97)}
+.fill{transition:width 60ms linear}
+.fill.back{transition:width 220ms ease-out}
+@keyframes vepRise{0%{transform:translate(0,0) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(-22px,-564px) scale(.6);opacity:0}}
+.rise{position:absolute;left:58px;bottom:131px;width:30px;height:30px;animation:vepRise 900ms cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+@keyframes vepPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.pop{display:inline-block;animation:vepPop 260ms ease-out 760ms both}
+@keyframes vepGlow{0%{box-shadow:0 0 0 0 rgba(242,165,65,.55)}100%{box-shadow:0 0 0 14px rgba(242,165,65,0)}}
+.glow{animation:vepGlow 700ms ease-out 820ms 1}
+@keyframes vepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reveal{animation:vepIn 240ms ease-out 900ms both}
+@media (prefers-reduced-motion: reduce){.rise{display:none}.pop,.glow,.reveal{animation:none}}
+</style>
+</helmet>
+<div class="sans" style="width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #F3F1F5; color: #251C36; display: flex; flex-direction: column; overflow-x: clip; position: relative">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 52px 24px 0">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+      <span style="font-size: 15px; color: #6A6378">Martes 1 de diciembre</span>
+      <span style="width: 36px; height: 36px; margin-right: 0; border-radius: 50%; background: #5A3F86; color: #FCFBFD; display: grid; place-items: center; font-weight: 700; font-size: 16px" aria-hidden="true">L</span>
+    </div>
+
+    <div class="tnum {{counterGlow}}" aria-live="polite" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 16px; background: #251C36; color: #FCFBFD">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#F2A541"></path><path d="M12 12.5c.3 1.3 2.2 2.4 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-1.5.9-2.6 2.2-4.1z" fill="#FCE3B0"></path></svg>
+      <span style="font-size: 20px; font-weight: 700">{{count}}</span>
+      <span style="font-size: 15px; color: #CFC7DC">almas acompañadas hoy</span>
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+        <span class="pop" style="margin-left: auto; padding: 2px 8px; border-radius: 8px; background: #F2A541; color: #251C36; font-size: 15px; font-weight: 700">+1</span>
+      </sc-if>
+      <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+        <span style="margin-left: auto; font-size: 13px; color: #B6ADC6">ejemplo</span>
+      </sc-if>
+    </div>
+
+    <h1 class="serif" style="margin: 24px 0 2px; font-size: 34px; line-height: 1.1; font-weight: 700">Tu ofrenda</h1>
+    <p class="tnum" style="margin: 0 0 16px; font-size: 17px; color: #6A6378">Santo Rosario · {{stepsLabel}}</p>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #FCFBFD; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A3F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Confesión</div>
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #FCFBFD; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A3F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Santo Rosario</div>
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #FCFBFD; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A3F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Comunión</div>
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #FCFBFD; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A3F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Intenciones del Papa</div>
+    </div>
+
+    <div style="flex: 1"></div>
+    <section aria-labelledby="palabra-title" style="margin-top: 16px; padding: 22px 20px 18px; border-radius: 24px; background: #251C36; color: #FCFBFD; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="palabra-title" style="margin: 0; font-size: 15px; font-weight: 700; color: #FCE3B0">Último paso · tu palabra de desapego</h2>
+      <p class="serif" style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; text-wrap: pretty">“Doy mi palabra de que actué desapegado de todo pecado, incluso venial.”</p>
+
+      <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+        <button class="hold" onPointerDown="{{startHold}}" onPointerUp="{{stopHold}}" onPointerLeave="{{stopHold}}" onPointerCancel="{{stopHold}}" onKeyDown="{{keyDown}}" onKeyUp="{{keyUp}}" aria-describedby="hold-hint" style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; border: 0; border-radius: 14px; background: #3A2F4F; color: #FCFBFD; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; text-align: left">
+          <span class="fill {{fillClass}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillWidth}}; background: #5A3F86"></span>
+          <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true" style="position: relative">
+            <path d="M11 1c.5 2.6 4.5 5.4 4.5 9.2a4.5 4.5 0 0 1-9 0c0-2 1-3.4 2.1-4.6.2 1.3.7 2.2 1.6 2.6-.3-2.5.3-4.9.8-7.2z" fill="#F2A541" style="transform-origin: 11px 14px; transform: scale({{flameScale}}); opacity: {{flameOpacity}}; transition: transform 80ms linear, opacity 80ms linear"></path>
+            <rect x="10.3" y="14" width="1.4" height="3" fill="#CFC7DC"></rect>
+            <rect x="6" y="17" width="10" height="13" rx="2" fill="#FCFBFD"></rect>
+          </svg>
+          <span style="position: relative">{{holdLabel}}</span>
+        </button>
+        <span id="hold-hint" style="font-size: 13px; line-height: 1.45; color: #B6ADC6">Mantené apretado un segundo. Si soltás antes, no pasa nada.</span>
+      </sc-if>
+
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; border-radius: 14px; background: #5A3F86; font-size: 17px; font-weight: 700">
+          <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1c.5 2.6 4.5 5.4 4.5 9.2a4.5 4.5 0 0 1-9 0c0-2 1-3.4 2.1-4.6.2 1.3.7 2.2 1.6 2.6-.3-2.5.3-4.9.8-7.2z" fill="#F2A541"></path><rect x="10.3" y="14" width="1.4" height="3" fill="#CFC7DC"></rect><rect x="6" y="17" width="10" height="13" rx="2" fill="#FCFBFD"></rect></svg>
+          Diste tu palabra
+        </div>
+        <a href="Concedida.dc.html" class="press reveal" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #F2A541; color: #251C36; text-decoration: none; font-weight: 700; font-size: 17px">Ver mi ofrenda completa</a>
+      </sc-if>
+    </section>
+  </div>
+
+  <sc-if value="{{rising}}" hint-placeholder-val="{{ false }}">
+    <svg class="rise" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#F2A541"></path><path d="M12 12.5c.3 1.3 2.2 2.4 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-1.5.9-2.6 2.2-4.1z" fill="#FCE3B0"></path></svg>
+  </sc-if>
+  <div style="height: 32px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"holdMs":{"editor":"int","default":1100,"min":400,"max":3000,"step":100,"unit":"ms"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { progress: 0, holding: false, done: false };
+
+  holdMs() { return this.props.holdMs ?? 1100; }
+
+  startHold(e) {
+    if (this.state.done || this.state.holding) return;
+    if (e && e.currentTarget && e.pointerId != null && e.currentTarget.setPointerCapture) {
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    this.startedAt = performance.now() - this.state.progress * this.holdMs();
+    this.setState({ holding: true });
+    const tick = (now) => {
+      if (!this.state.holding) return;
+      const p = Math.min(1, (now - this.startedAt) / this.holdMs());
+      if (p >= 1) {
+        this.setState({ progress: 1, holding: false, done: true });
+        if (navigator.vibrate) navigator.vibrate(18);
+        return;
+      }
+      this.setState({ progress: p });
+      this.frame = requestAnimationFrame(tick);
+    };
+    this.frame = requestAnimationFrame(tick);
+  }
+
+  stopHold() {
+    if (this.state.done) return;
+    cancelAnimationFrame(this.frame);
+    this.setState({ holding: false, progress: 0 });
+  }
+
+  componentWillUnmount() { cancelAnimationFrame(this.frame); }
+
+  renderVals() {
+    const { progress, holding, done } = this.state;
+    return {
+      done,
+      notDone: !done,
+      rising: done,
+      count: done ? '3.876' : '3.875',
+      counterGlow: done ? 'glow' : '',
+      stepsLabel: done ? '5 de 5 pasos' : '4 de 5 pasos',
+      fillWidth: (progress * 100).toFixed(1) + '%',
+      fillClass: holding ? '' : 'back',
+      flameScale: (0.15 + progress * 0.85).toFixed(3),
+      flameOpacity: progress > 0 ? 1 : 0,
+      holdLabel: holding ? 'Seguí apretando…' : 'Mantené para dar tu palabra',
+      startHold: (e) => this.startHold(e),
+      stopHold: () => this.stopHold(),
+      keyDown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); this.startHold(); } },
+      keyUp: (e) => { if (e.key === 'Enter' || e.key === ' ') this.stopHold(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

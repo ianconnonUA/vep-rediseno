@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Flujo completo interactivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #1C1529;
+    font-family: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+    color: #251C36;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { flex: none; }
+  .sans { font-family: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif; }
+  .serif { font-family: 'Alegreya', Georgia, serif; }
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+  .press { transition: transform 120ms ease-out, background-color 160ms ease-out; }
+  .press:active { transform: scale(.97); }
+  .row:hover { background: #F6F4F8 !important; }
+  .opt:hover { background: #EEEAF4 !important; }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 20px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    color: #251C36;
+    text-align: left;
+    cursor: pointer;
+  }
+  .step:not(:disabled):hover { background: #F6F4F8; }
+  .step[style*="#251C36"]:hover { background: #312547 !important; }
+
+  .bone { background: #E4DFEB; border-radius: 8px; }
+  @keyframes vepFlicker { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.86); } }
+  .flicker { transform-origin: 50% 90%; animation: vepFlicker 900ms ease-in-out infinite; }
+
+  .hold {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .hold:active { transform: scale(.97); }
+  .fill { transition: width 60ms linear; }
+  .fill.back { transition: width 220ms ease-out; }
+
+  @keyframes vepRise {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(-22px, -564px) scale(.6); opacity: 0; }
+  }
+  .rise {
+    position: absolute;
+    left: 58px;
+    bottom: 131px;
+    width: 30px;
+    height: 30px;
+    animation: vepRise 900ms cubic-bezier(.2, .7, .3, 1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes vepPop {
+    0% { transform: scale(.6); opacity: 0; }
+    60% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop { display: inline-block; animation: vepPop 260ms ease-out 760ms both; }
+
+  @keyframes vepGlow {
+    0% { box-shadow: 0 0 0 0 rgba(242, 165, 65, .55); }
+    100% { box-shadow: 0 0 0 14px rgba(242, 165, 65, 0); }
+  }
+  .glow { animation: vepGlow 700ms ease-out 820ms 1; }
+
+  @keyframes vepIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal { animation: vepIn 240ms ease-out 900ms both; }
+
+  @keyframes vepFade {
+    from { opacity: 0.92; }
+    to { opacity: 1; }
+  }
+  .vep-screen { animation: vepFade 140ms ease-out; flex: 1; }
+
+  @keyframes vepSheetUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .vep-sheet { animation: vepSheetUp 180ms cubic-bezier(.2, .8, .2, 1); }
+
+  @keyframes vepToastIn {
+    from { transform: translateY(-8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .vep-toast { animation: vepToastIn 160ms ease-out; }
+
+  .vep-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+  .vep-scroll::-webkit-scrollbar { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { display: none; }
+    .flicker, .pop, .glow, .reveal, .vep-screen, .vep-sheet, .vep-toast,
+    .vep-cloud-slow, .vep-cloud-med, .vep-cloud-rev,
+    .vep-soul, .vep-soul-halo, .vep-soul-sway,
+    .vep-bolt-1, .vep-bolt-2, .vep-lightning-flash, .vep-thunder-rumble,
+    .vep-step-spark, .vep-streak-aura { animation: none !important; }
+  }
+
+  /* Lightning, thunder & step celebration effects */
+  @keyframes vepBoltStrike {
+    0%, 72%, 100% { opacity: 0; }
+    73% { opacity: 0.95; filter: drop-shadow(0 0 8px #FCE3B0); }
+    75% { opacity: 0.15; }
+    76.5% { opacity: 1; filter: drop-shadow(0 0 12px #FCE3B0); }
+    80% { opacity: 0; }
+  }
+  @keyframes vepLightningFlash {
+    0%, 72%, 100% { opacity: 0; }
+    73.5% { opacity: 0.28; }
+    75% { opacity: 0.04; }
+    76.5% { opacity: 0.36; }
+    82% { opacity: 0; }
+  }
+  @keyframes vepThunderRumble {
+    0%, 73%, 84%, 100% { transform: translate3d(0, 0, 0); }
+    75% { transform: translate3d(-2px, 1px, 0); }
+    77% { transform: translate3d(2px, -1.5px, 0); }
+    79% { transform: translate3d(-1.5px, 1px, 0); }
+    81% { transform: translate3d(1px, -0.5px, 0); }
+  }
+  @keyframes vepStepSpark {
+    0% { transform: translateY(4px) scale(0.6); opacity: 0; }
+    25% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    100% { transform: translateY(-28px) scale(0.85); opacity: 0; }
+  }
+  @keyframes vepStreakAura {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242, 165, 65, 0.28), 0 4px 14px rgba(242, 165, 65, 0.16); }
+    50% { box-shadow: 0 0 0 6px rgba(242, 165, 65, 0.12), 0 6px 20px rgba(242, 165, 65, 0.32); }
+  }
+  @keyframes vepStampIn {
+    0% { transform: rotate(-14deg) scale(1.45); opacity: 0; }
+    65% { transform: rotate(-7deg) scale(0.95); opacity: 0.96; }
+    100% { transform: rotate(-8deg) scale(1); opacity: 0.92; }
+  }
+  @keyframes vepStarTwinkle {
+    0%, 100% { transform: scale(0.7); opacity: 0.25; }
+    50% { transform: scale(1.25); opacity: 0.95; }
+  }
+  @keyframes vepHeroSoulAscend {
+    0% { transform: translate3d(0, 90px, 0) scale(0.75); opacity: 0; }
+    14% { opacity: 1; }
+    60% { transform: translate3d(-10px, -310px, 0) scale(1.1); opacity: 1; }
+    88% { opacity: 0.9; }
+    100% { transform: translate3d(6px, -680px, 0) scale(0.95); opacity: 0; }
+  }
+  @keyframes vepCelebrationBurst {
+    0% { opacity: 0.95; transform: scale(0.85); }
+    35% { opacity: 0.72; transform: scale(1.08); }
+    100% { opacity: 0.35; transform: scale(1.15); }
+  }
+  @keyframes vepSoulLeap {
+    0%   { transform: translate3d(0, 40px, 0) scale(0.55); opacity: 0; }
+    14%  { transform: translate3d(0, -34px, 0) scale(1.24); opacity: 1; }
+    28%  { transform: translate3d(0, -10px, 0) scale(1.04); opacity: 1; }
+    72%  { transform: translate3d(-10px, -460px, 0) scale(1.12); opacity: 1; }
+    100% { transform: translate3d(8px, -860px, 0) scale(0.88); opacity: 0; }
+  }
+  @keyframes vepHeavenRays {
+    0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.95; transform: translateX(-50%) scale(1.06); }
+  }
+  .vep-bolt-1 { animation: vepBoltStrike 6.4s ease-out infinite; }
+  .vep-bolt-2 { animation: vepBoltStrike 8.2s ease-out -3.1s infinite; }
+  .vep-lightning-flash { animation: vepLightningFlash 6.4s ease-out infinite; }
+  .vep-thunder-rumble { animation: vepThunderRumble 6.4s ease-out infinite; }
+  .vep-step-spark { animation: vepStepSpark 950ms cubic-bezier(.2,.7,.3,1) forwards; pointer-events: none; }
+  .vep-streak-aura { animation: vepStreakAura 2.6s ease-in-out infinite; }
+  .vep-stamp-in { animation: vepStampIn 420ms cubic-bezier(.2, .85, .3, 1) 180ms both; }
+  .vep-star-twinkle { animation: vepStarTwinkle var(--star-dur, 3.2s) ease-in-out var(--star-delay, 0s) infinite; }
+  .vep-hero-soul { animation: vepHeroSoulAscend 6.8s cubic-bezier(.22, .68, .3, 1) infinite; will-change: transform, opacity; }
+  .vep-heaven-rays { animation: vepHeavenRays 5.5s ease-in-out infinite; }
+  .vep-celebration-burst { animation: vepCelebrationBurst 1.4s cubic-bezier(.16, .84, .3, 1) forwards; pointer-events: none; }
+  .vep-soul-leap { animation: vepSoulLeap 2.1s cubic-bezier(.18, .85, .3, 1) forwards; pointer-events: none; will-change: transform, opacity; }
+
+  /* Atmospheric clouds & little souls ("almitas") */
+  @keyframes vepCloudDriftSlow {
+    0%   { transform: translate3d(-18px, 0px, 0) scale(1); }
+    50%  { transform: translate3d(22px, -5px, 0) scale(1.03); }
+    100% { transform: translate3d(-18px, 0px, 0) scale(1); }
+  }
+  @keyframes vepCloudDriftMed {
+    0%   { transform: translate3d(20px, 0px, 0) scale(1.02); }
+    50%  { transform: translate3d(-24px, 6px, 0) scale(0.98); }
+    100% { transform: translate3d(20px, 0px, 0) scale(1.02); }
+  }
+  @keyframes vepCloudDriftRev {
+    0%   { transform: translate3d(-12px, 3px, 0); }
+    50%  { transform: translate3d(16px, -4px, 0); }
+    100% { transform: translate3d(-12px, 3px, 0); }
+  }
+  @keyframes vepSoulAscend {
+    0%   { transform: translate3d(0, 24px, 0) scale(0.75); opacity: 0; }
+    18%  { opacity: 0.92; }
+    55%  { transform: translate3d(10px, -68px, 0) scale(1); opacity: 0.95; }
+    85%  { opacity: 0.55; }
+    100% { transform: translate3d(-8px, -165px, 0) scale(0.82); opacity: 0; }
+  }
+  @keyframes vepSoulSway {
+    0%, 100% { transform: translate3d(-4px, 0px, 0) rotate(-3deg); }
+    50%      { transform: translate3d(5px, -7px, 0) rotate(3deg); }
+  }
+  @keyframes vepSoulHalo {
+    0%, 100% { transform: scale(0.92); opacity: 0.45; }
+    50%      { transform: scale(1.16); opacity: 0.85; }
+  }
+  .vep-cloud-slow { animation: vepCloudDriftSlow 18s ease-in-out infinite; will-change: transform; }
+  .vep-cloud-med  { animation: vepCloudDriftMed 13s ease-in-out infinite; will-change: transform; }
+  .vep-cloud-rev  { animation: vepCloudDriftRev 15s ease-in-out infinite; will-change: transform; }
+  .vep-soul       { animation: vepSoulAscend var(--soul-dur, 7.5s) ease-in-out var(--soul-delay, 0s) infinite; will-change: transform, opacity; }
+  .vep-soul-sway  { animation: vepSoulSway 3.8s ease-in-out infinite; transform-origin: center; }
+  .vep-soul-halo  { animation: vepSoulHalo 2.8s ease-in-out infinite; transform-origin: center; }
+
+  /* Responsive Phone + Desktop Showcase Layout */
+  :root {
+    --vep-vh: min(880px, calc(100vh - 24px));
+    --vep-vh: min(880px, calc(100dvh - 24px));
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #1C1529;
+  }
+  #root {
+    width: 100%;
+    height: 100%;
+  }
+  .stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 12px 16px;
+  }
+  .phone-frame {
+    width: 100%;
+    max-width: 430px;
+    height: var(--vep-vh);
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 36px;
+    overflow-x: clip;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow:
+      0 0 0 7px #2C223F,
+      0 0 0 8.5px rgba(252, 251, 253, 0.14),
+      0 24px 64px rgba(0, 0, 0, 0.55);
+    background: #F3F1F5;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone-frame::-webkit-scrollbar { display: none; }
+  .demo-panel {
+    width: 280px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    background: #251C36;
+    border: 1px solid #3C3152;
+    border-radius: 20px;
+    padding: 18px;
+    color: #FCFBFD;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+  .demo-chip {
+    border: 1px solid #45395E;
+    background: #2E2442;
+    color: #EAE6EF;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .demo-chip:hover {
+    background: #3D3056;
+    border-color: #6B588E;
+    color: #FCFBFD;
+  }
+  .demo-toggle-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    border: 1px solid #45395E;
+    background: rgba(37, 28, 54, 0.9);
+    color: #CFC7DC;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .demo-toggle-fab:hover { color: #FCFBFD; border-color: #F2A541; }
+
+  /* Tablet / Narrow Desktop: keep centered phone <= 430px & <= 100vh, make demo panel floating */
+  @media (max-width: 820px) {
+    .demo-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 64px;
+      width: min(320px, calc(100vw - 32px));
+      max-height: 70dvh;
+      z-index: 200;
+    }
+  }
+
+  /* Real Mobile / Phone Viewport: 100vw × 100dvh edge-to-edge, no fake phone bezel */
+  @media (max-width: 480px) {
+    :root {
+      --vep-vh: 100vh;
+      --vep-vh: 100dvh;
+    }
+    html, body {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      overflow-y: auto;
+      background: #F3F1F5;
+    }
+    #root {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .stage {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      gap: 0;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: none;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .vep-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 150 !important;
+    }
+    .demo-panel {
+      left: 12px;
+      right: 12px;
+      bottom: 86px;
+      width: auto;
+      max-height: 62dvh;
+    }
+    .demo-toggle-fab {
+      right: 12px;
+      bottom: 86px;
+      padding: 6px 11px;
+      font-size: 12px;
+      opacity: 0.78;
+    }
+  }
+</style>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./vep-app.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  const React = window.React;
+  const ReactDOM = window.ReactDOM;
+  const { useState, useRef, useEffect } = React;
+  const h = React.createElement;
+
+  const GROUPS = [
+    {
+      title: "1 · Entrada y onboarding",
+      items: [
+        ["invitacion", "Invitación (inicio del flujo)"],
+        ["meta", "Meta colectiva"],
+        ["pregunta", "¿Ya sabés cómo funciona?"],
+        ["recordatorio", "Sí · Los 5 pasos"],
+        ["queEs", "No · Qué es / Qué hacer / Cuándo"],
+        ["metaRacha", "Meta y racha"],
+        ["registro", "Registro opcional"],
+      ],
+    },
+    {
+      title: "2 · Inicio y estados",
+      items: [
+        ["inicio", "Inicio normal (4 obras)"],
+        ["obraDetalle", "Detalle de obra (modal)"],
+        ["fechaEspecial", "Fecha especial · 2 nov"],
+        ["cargando", "Estado cargando"],
+        ["error", "Estado con error"],
+      ],
+    },
+    {
+      title: "3 · Ofrenda, palabra y logro",
+      items: [
+        ["ofrenda", "Ofrenda en curso"],
+        ["palabra", "Dar la palabra (deslizar)"],
+        ["concedida", "Indulgencia concedida"],
+        ["compartir", "Compartir tarjeta"],
+      ],
+    },
+    {
+      title: "4 · Plazo y racha",
+      items: [
+        ["otroDia", "Otro día · sigue en curso"],
+        ["vencida", "Ofrenda vencida"],
+        ["sinRacha", "Racha en cero"],
+      ],
+    },
+  ];
+
+  function Showcase() {
+    const controlRef = useRef(null);
+    const [showPanel, setShowPanel] = useState(
+      () => (typeof window !== "undefined" ? window.innerWidth > 820 : true)
+    );
+
+    useEffect(() => {
+      const onKey = (e) => {
+        if (
+          (e.key === "h" || e.key === "H") &&
+          e.target &&
+          !["INPUT", "TEXTAREA"].includes(e.target.tagName)
+        ) {
+          setShowPanel((s) => !s);
+        }
+      };
+      window.addEventListener("keydown", onKey);
+      const onResize = () => {
+        if (window.innerWidth <= 820) setShowPanel(false);
+      };
+      window.addEventListener("resize", onResize);
+      return () => {
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("resize", onResize);
+      };
+    }, []);
+
+    return h(
+      "div",
+      { className: "stage" },
+      h(
+        "div",
+        { className: "phone-frame" },
+        h(window.VepApp, { externalControlRef: controlRef })
+      ),
+      showPanel
+        ? h(
+            "aside",
+            { className: "demo-panel", "aria-label": "Panel de demostración" },
+            h(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                },
+              },
+              h(
+                "div",
+                { style: { display: "flex", alignItems: "center", gap: 7 } },
+                h(
+                  "span",
+                  {
+                    style: {
+                      width: 8,
+                      height: 8,
+                      borderRadius: "50%",
+                      background: "#F2A541",
+                    },
+                  }
+                ),
+                h(
+                  "span",
+                  { style: { fontSize: 15, fontWeight: 700, color: "#FCE3B0" } },
+                  "Flujo interactivo VEP"
+                )
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setShowPanel(false),
+                  className: "demo-chip",
+                  title: "Ocultar panel (tecla H)",
+                  style: { padding: "4px 9px", fontSize: 12 },
+                },
+                "Ocultar (H)"
+              )
+            ),
+            h(
+              "p",
+              { style: { margin: 0, fontSize: 13, lineHeight: 1.4, color: "#CFC7DC" } },
+              "Podés usar toda la app de corrido en el teléfono o saltar directo a cualquier estado:"
+            ),
+            GROUPS.map((g) =>
+              h(
+                "div",
+                {
+                  key: g.title,
+                  style: { display: "flex", flexDirection: "column", gap: 5 },
+                },
+                h(
+                  "span",
+                  {
+                    style: {
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: "#B6ADC6",
+                      letterSpacing: "0.02em",
+                    },
+                  },
+                  g.title
+                ),
+                h(
+                  "div",
+                  { style: { display: "flex", flexWrap: "wrap", gap: 5 } },
+                  g.items.map(([key, label]) =>
+                    h(
+                      "button",
+                      {
+                        key,
+                        type: "button",
+                        className: "demo-chip",
+                        onClick: () => controlRef.current && controlRef.current.goPreset(key),
+                      },
+                      label
+                    )
+                  )
+                )
+              )
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                onClick: () => controlRef.current && controlRef.current.goPreset("reset"),
+                className: "press",
+                style: {
+                  marginTop: 2,
+                  height: 38,
+                  borderRadius: 10,
+                  border: 0,
+                  background: "#F2A541",
+                  color: "#251C36",
+                  fontFamily: "inherit",
+                  fontSize: 14,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                },
+              },
+              "↺ Reiniciar todo desde cero"
+            )
+          )
+        : h(
+            "button",
+            {
+              type: "button",
+              className: "demo-toggle-fab",
+              onClick: () => setShowPanel(true),
+            },
+            "Mostrar saltos de demo (H)"
+          )
+    );
+  }
+
+  const rootEl = document.getElementById("root");
+  if (ReactDOM.createRoot) {
+    ReactDOM.createRoot(rootEl).render(h(Showcase));
+  } else {
+    ReactDOM.render(h(Showcase), rootEl);
+  }
+})();
+</script>
+</body>
+</html>

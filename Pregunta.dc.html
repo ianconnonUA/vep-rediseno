@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · ¿Ya sabés cómo funciona?</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg{flex:none}
+a{color:#5A3F86}a:hover{color:#251C36}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+.opt:hover{background:#EEEAF4}
+</style>
+</helmet>
+<div class="sans" style="width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #F3F1F5; color: #251C36; display: flex; flex-direction: column; padding: 56px 24px 32px; overflow-x: clip">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+    <div style="display: flex; gap: 6px" aria-label="Paso 2 de 4 del recorrido">
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #CBC4D6"></span>
+      <span style="width: 20px; height: 4px; border-radius: 2px; background: #251C36"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #CBC4D6"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #CBC4D6"></span>
+    </div>
+    <a href="Inicio.dc.html" class="press" style="display: flex; align-items: center; height: 44px; padding: 0 4px; text-decoration: none; font-size: 17px; font-weight: 700">Saltar</a>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+    <h1 class="serif" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; text-wrap: balance">¿Ya sabés cómo funciona una indulgencia plenaria?</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6A6378">Así te mostramos lo que te sirve, nada más.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <a href="Recordatorio.dc.html" class="press opt" style="display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 20px; border-radius: 14px; background: #FCFBFD; border: 1.5px solid #D9D3E2; color: #251C36; text-decoration: none">
+      <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">Sí, ya sé</span><span style="font-size: 15px; color: #6A6378">Ver solo el recordatorio de los 5 pasos</span></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#251C36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="QueEs.dc.html" class="press opt" style="display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 20px; border-radius: 14px; background: #FCFBFD; border: 1.5px solid #D9D3E2; color: #251C36; text-decoration: none">
+      <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">Más o menos</span><span style="font-size: 15px; color: #6A6378">Repasar qué es, qué hacer y cuándo</span></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#251C36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="QueEs.dc.html" class="press opt" style="display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 20px; border-radius: 14px; background: #FCFBFD; border: 1.5px solid #D9D3E2; color: #251C36; text-decoration: none">
+      <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">No</span><span style="font-size: 15px; color: #6A6378">Explicámelo desde el principio</span></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#251C36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

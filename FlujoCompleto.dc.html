@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Flujo completo</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./vep-app.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--vep-vh:100vh;--vep-vh:100dvh}
+html,body{margin:0;padding:0;background:#1C1529;min-height:100dvh}
+#dc-root{width:100%;max-width:430px;height:100dvh;max-height:100dvh;margin:0 auto;overflow-y:auto;overflow-x:clip;background:#F3F1F5;scrollbar-width:none}
+#dc-root::-webkit-scrollbar{display:none}
+#dc-root>.sc-host{height:auto!important;min-height:100dvh;display:flex;flex-direction:column}
+.vep-screen{flex:1}
+@media (max-width:480px){html,body{background:#F3F1F5}#dc-root{max-width:none;height:auto;max-height:none;overflow:visible}.vep-overlay{position:fixed!important;inset:0!important;z-index:150!important}}
+*{box-sizing:border-box}
+svg{flex:none}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+.row:hover{background:#F6F4F8!important}
+.opt:hover{background:#EEEAF4!important}
+.step{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 20px;border:0;background:transparent;font-family:inherit;color:#251C36;text-align:left;cursor:pointer}
+.step:not(:disabled):hover{background:#F6F4F8}
+.bone{background:#E4DFEB;border-radius:8px}
+@keyframes vepFlicker{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
+.flicker{transform-origin:50% 90%;animation:vepFlicker 900ms ease-in-out infinite}
+.hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform 120ms ease-out}
+.hold:active{transform:scale(.97)}
+.fill{transition:width 60ms linear}
+.fill.back{transition:width 220ms ease-out}
+@keyframes vepRise{0%{transform:translate(0,0) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(-22px,-564px) scale(.6);opacity:0}}
+.rise{position:absolute;left:58px;bottom:131px;width:30px;height:30px;animation:vepRise 900ms cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+@keyframes vepPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.pop{display:inline-block;animation:vepPop 260ms ease-out 760ms both}
+@keyframes vepGlow{0%{box-shadow:0 0 0 0 rgba(242,165,65,.55)}100%{box-shadow:0 0 0 14px rgba(242,165,65,0)}}
+.glow{animation:vepGlow 700ms ease-out 820ms 1}
+@keyframes vepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reveal{animation:vepIn 240ms ease-out 900ms both}
+.vep-scroll{scrollbar-width:none;-ms-overflow-style:none}
+.vep-scroll::-webkit-scrollbar{display:none}
+@keyframes vepCloudDriftSlow{0%{transform:translate3d(-18px,0,0) scale(1)}50%{transform:translate3d(22px,-5px,0) scale(1.03)}100%{transform:translate3d(-18px,0,0) scale(1)}}
+@keyframes vepCloudDriftMed{0%{transform:translate3d(20px,0,0) scale(1.02)}50%{transform:translate3d(-24px,6px,0) scale(.98)}100%{transform:translate3d(20px,0,0) scale(1.02)}}
+@keyframes vepCloudDriftRev{0%{transform:translate3d(-12px,3px,0)}50%{transform:translate3d(16px,-4px,0)}100%{transform:translate3d(-12px,3px,0)}}
+@keyframes vepSoulAscend{0%{transform:translate3d(0,24px,0) scale(.75);opacity:0}18%{opacity:.92}55%{transform:translate3d(10px,-68px,0) scale(1);opacity:.95}85%{opacity:.55}100%{transform:translate3d(-8px,-165px,0) scale(.82);opacity:0}}
+@keyframes vepSoulSway{0%,100%{transform:translate3d(-4px,0,0) rotate(-3deg)}50%{transform:translate3d(5px,-7px,0) rotate(3deg)}}
+@keyframes vepSoulHalo{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.16);opacity:.85}}
+.vep-cloud-slow{animation:vepCloudDriftSlow 18s ease-in-out infinite;will-change:transform}
+.vep-cloud-med{animation:vepCloudDriftMed 13s ease-in-out infinite;will-change:transform}
+.vep-cloud-rev{animation:vepCloudDriftRev 15s ease-in-out infinite;will-change:transform}
+.vep-soul{animation:vepSoulAscend var(--soul-dur,7.5s) ease-in-out var(--soul-delay,0s) infinite;will-change:transform,opacity}
+.vep-soul-sway{animation:vepSoulSway 3.8s ease-in-out infinite;transform-origin:center}
+.vep-soul-halo{animation:vepSoulHalo 2.8s ease-in-out infinite;transform-origin:center}
+@keyframes vepBoltStrike{0%,72%,100%{opacity:0}73%{opacity:.95;filter:drop-shadow(0 0 8px #FCE3B0)}75%{opacity:.15}76.5%{opacity:1;filter:drop-shadow(0 0 12px #FCE3B0)}80%{opacity:0}}
+@keyframes vepLightningFlash{0%,72%,100%{opacity:0}73.5%{opacity:.28}75%{opacity:.04}76.5%{opacity:.36}82%{opacity:0}}
+@keyframes vepThunderRumble{0%,73%,84%,100%{transform:translate3d(0,0,0)}75%{transform:translate3d(-2px,1px,0)}77%{transform:translate3d(2px,-1.5px,0)}79%{transform:translate3d(-1.5px,1px,0)}81%{transform:translate3d(1px,-.5px,0)}}
+@keyframes vepStepSpark{0%{transform:translateY(4px) scale(.6);opacity:0}25%{transform:translateY(-6px) scale(1.12);opacity:1}100%{transform:translateY(-28px) scale(.85);opacity:0}}
+@keyframes vepStreakAura{0%,100%{box-shadow:0 0 0 0 rgba(242,165,65,.28),0 4px 14px rgba(242,165,65,.16)}50%{box-shadow:0 0 0 6px rgba(242,165,65,.12),0 6px 20px rgba(242,165,65,.32)}}
+.vep-bolt-1{animation:vepBoltStrike 6.4s ease-out infinite}
+.vep-bolt-2{animation:vepBoltStrike 8.2s ease-out -3.1s infinite}
+.vep-lightning-flash{animation:vepLightningFlash 6.4s ease-out infinite}
+.vep-thunder-rumble{animation:vepThunderRumble 6.4s ease-out infinite}
+.vep-step-spark{animation:vepStepSpark 950ms cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+.vep-streak-aura{animation:vepStreakAura 2.6s ease-in-out infinite}
+@keyframes vepStampIn{0%{transform:rotate(-14deg) scale(1.45);opacity:0}65%{transform:rotate(-7deg) scale(.95);opacity:.96}100%{transform:rotate(-8deg) scale(1);opacity:.92}}
+.vep-stamp-in{animation:vepStampIn 420ms cubic-bezier(.2,.85,.3,1) 180ms both}
+@keyframes vepStarTwinkle{0%,100%{transform:scale(.7);opacity:.25}50%{transform:scale(1.25);opacity:.95}}
+@keyframes vepHeroSoulAscend{0%{transform:translate3d(0,90px,0) scale(.75);opacity:0}14%{opacity:1}60%{transform:translate3d(-10px,-310px,0) scale(1.1);opacity:1}88%{opacity:.9}100%{transform:translate3d(6px,-680px,0) scale(.95);opacity:0}}
+@keyframes vepCelebrationBurst{0%{opacity:.95;transform:scale(.85)}35%{opacity:.72;transform:scale(1.08)}100%{opacity:.35;transform:scale(1.15)}}
+@keyframes vepSoulLeap{0%{transform:translate3d(0,40px,0) scale(.55);opacity:0}14%{transform:translate3d(0,-34px,0) scale(1.24);opacity:1}28%{transform:translate3d(0,-10px,0) scale(1.04);opacity:1}72%{transform:translate3d(-10px,-460px,0) scale(1.12);opacity:1}100%{transform:translate3d(8px,-860px,0) scale(.88);opacity:0}}
+@keyframes vepHeavenRays{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}50%{opacity:.95;transform:translateX(-50%) scale(1.06)}}
+.vep-star-twinkle{animation:vepStarTwinkle var(--star-dur,3.2s) ease-in-out var(--star-delay,0s) infinite}
+.vep-hero-soul{animation:vepHeroSoulAscend 6.8s cubic-bezier(.22,.68,.3,1) infinite;will-change:transform,opacity}
+.vep-heaven-rays{animation:vepHeavenRays 5.5s ease-in-out infinite}
+.vep-celebration-burst{animation:vepCelebrationBurst 1.4s cubic-bezier(.16,.84,.3,1) forwards;pointer-events:none}
+.vep-soul-leap{animation:vepSoulLeap 2.1s cubic-bezier(.18,.85,.3,1) forwards;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion: reduce){.rise{display:none}.flicker,.pop,.glow,.reveal,.vep-cloud-slow,.vep-cloud-med,.vep-cloud-rev,.vep-soul,.vep-soul-sway,.vep-soul-halo,.vep-bolt-1,.vep-bolt-2,.vep-lightning-flash,.vep-thunder-rumble,.vep-step-spark,.vep-streak-aura{animation:none!important}}
+</style>
+</helmet>
+<x-import component-from-global-scope="VepApp" />
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+{
+  "artboards": [
+    {
+      "file": "FlujoCompleto.dc.html",
+      "x": -560,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "0 · Flujo completo en una vista",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Invitación",
+      "is_interactive": true
+    },
+    {
+      "file": "Meta.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Meta colectiva",
+      "is_interactive": true
+    },
+    {
+      "file": "Pregunta.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "¿Ya sabés cómo funciona?",
+      "is_interactive": true
+    },
+    {
+      "file": "Recordatorio.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sí · Recordatorio de los 5 pasos",
+      "is_interactive": true
+    },
+    {
+      "file": "QueEs.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "No · Qué es",
+      "is_interactive": true
+    },
+    {
+      "file": "QueHacer.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Qué hay que hacer",
+      "is_interactive": true
+    },
+    {
+      "file": "Cuando.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cuándo",
+      "is_interactive": true
+    },
+    {
+      "file": "MetaRacha.dc.html",
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Meta colectiva y racha",
+      "is_interactive": true
+    },
+    {
+      "file": "Registro.dc.html",
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Registro (opcional)",
+      "is_interactive": true
+    },
+    {
+      "file": "Inicio.dc.html",
+      "x": 0,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · ¿Qué obra hacés hoy?",
+      "is_interactive": true
+    },
+    {
+      "file": "ObraDetalle.dc.html",
+      "x": 470,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "Detalle de la obra",
+      "is_interactive": true
+    },
+    {
+      "file": "InicioFecha.dc.html",
+      "x": 940,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · fecha especial 2/11"
+    },
+    {
+      "file": "InicioCargando.dc.html",
+      "x": 1410,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · cargando"
+    },
+    {
+      "file": "InicioError.dc.html",
+      "x": 1880,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · error"
+    },
+    {
+      "file": "Ofrenda.dc.html",
+      "x": 0,
+      "y": 2488,
+      "w": 390,
+      "h": 844,
+      "title": "Ofrenda en curso",
+      "is_interactive": true
+    },
+    {
+      "file": "Palabra.dc.html",
+      "x": 470,
+      "y": 2488,
+      "w": 390,
+      "h": 844,
+      "title": "Dar la palabra (interacción)",
+      "is_interactive": true
+    },
+    {
+      "file": "Concedida.dc.html",
+      "x": 940,
+      "y": 2488,
+      "w": 390,
+      "h": 844,
+      "title": "Indulgencia plenaria concedida",
+      "is_interactive": true
+    },
+    {
+      "file": "Compartir.dc.html",
+      "x": 1410,
+      "y": 2488,
+      "w": 390,
+      "h": 844,
+      "title": "Compartir tarjeta o invitar"
+    },
+    {
+      "file": "OtroDia.dc.html",
+      "x": 0,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Vuelve otro día · sigue en curso",
+      "is_interactive": true
+    },
+    {
+      "file": "Vencida.dc.html",
+      "x": 470,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Ofrenda vencida",
+      "is_interactive": true
+    },
+    {
+      "file": "InicioSinRacha.dc.html",
+      "x": 940,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · racha en cero (vacío)"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "rowEntrada",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4150,
+      "text": "1 · Entrada: invitación, onboarding y registro",
+      "kind": "title1"
+    },
+    {
+      "id": "rowInicio",
+      "x": 0,
+      "y": 944,
+      "w": 240,
+      "maxW": 2270,
+      "text": "2 · Inicio: elegir la obra (con estados)",
+      "kind": "title1"
+    },
+    {
+      "id": "rowOfrenda",
+      "x": 0,
+      "y": 2188,
+      "w": 240,
+      "maxW": 1800,
+      "text": "3 · Ofrenda en curso, palabra y resultado",
+      "kind": "title1"
+    },
+    {
+      "id": "rowPlazo",
+      "x": 0,
+      "y": 3432,
+      "w": 240,
+      "maxW": 1330,
+      "text": "4 · El plazo: volver otro día o vencer",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

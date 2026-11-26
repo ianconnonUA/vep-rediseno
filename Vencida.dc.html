@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Ofrenda vencida</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg{flex:none}
+a{color:#5A3F86}a:hover{color:#251C36}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+</style>
+</helmet>
+<div class="sans" style="width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #F3F1F5; color: #251C36; display: flex; flex-direction: column; overflow-x: clip">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 52px 24px 0">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+      <span style="font-size: 15px; color: #6A6378">Martes 15 de diciembre</span>
+      <a href="Vencida.dc.html" class="press" aria-label="Abrir perfil" style="display: grid; place-items: center; width: 44px; height: 44px; margin-right: -4px; text-decoration: none">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #5A3F86; color: #FCFBFD; display: grid; place-items: center; font-weight: 700; font-size: 16px">L</span>
+      </a>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; align-items: flex-end; gap: 18px">
+      <svg width="40" height="88" viewBox="0 0 40 88" role="img" aria-label="Una vela apagada">
+        <path d="M20 22c-3-3 3-6 0-9s2-6 0-9" fill="none" stroke="#B9B1C6" stroke-width="1.75" stroke-linecap="round"></path>
+        <rect x="19" y="24" width="2" height="6" fill="#6A6378"></rect>
+        <rect x="9" y="30" width="22" height="58" rx="4" fill="#E4DFEB" stroke="#B9B1C6" stroke-width="1.5"></rect>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px">
+        <span style="font-size: 15px; font-weight: 700; color: #A4262C">Venció ayer</span>
+        <h1 class="serif" style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">Ofrenda vencida</h1>
+      </div>
+    </div>
+
+    <p class="tnum" style="margin: 20px 0 0; font-size: 17px; line-height: 1.55; color: #3E3550; text-wrap: pretty">Tu ofrenda del Santo Rosario terminó el lunes 14 de diciembre con 3 de 5 pasos. No se completó.</p>
+
+    <div style="margin-top: 24px; padding: 20px; border-radius: 24px; background: #FCFBFD; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 20px; font-weight: 700">Tu racha de 3 ofrendas se corta</span>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3E3550">Solo hoy podés recuperarla. Recuperar mantiene la racha, pero no completa esta ofrenda ni suma almas.</p>
+      <div class="tnum" style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6A6378">
+        <span style="display: flex; gap: 4px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #5A3F86"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #5A3F86"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #5A3F86"></span></span>
+        3 de 3 recuperaciones disponibles este mes
+      </div>
+      <a href="Inicio.dc.html" class="press" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px; border: 1.5px solid #251C36; color: #251C36; text-decoration: none; font-weight: 700; font-size: 17px">Recuperar racha</a>
+    </div>
+
+    <div style="flex: 1"></div>
+    <a href="InicioSinRacha.dc.html" class="press" style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #251C36; color: #FCFBFD; text-decoration: none; font-weight: 700; font-size: 17px">Empezar otra ofrenda</a>
+  </div>
+
+  <nav aria-label="Secciones" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 80px; padding-bottom: 14px; background: #FCFBFD; border-top: 1px solid #E3DEEA">
+    <a href="Vencida.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #251C36; text-decoration: none; font-size: 13px; font-weight: 700">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#251C36"></path></svg>Inicio
+    </a>
+    <a href="Vencida.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6A6378; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendario
+    </a>
+    <a href="Vencida.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6A6378; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"></path></svg>Comunidad
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

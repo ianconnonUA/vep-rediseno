@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEP · Meta colectiva</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg{flex:none}
+a{color:#FCE3B0}a:hover{color:#FCFBFD}
+.sans{font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+.serif{font-family:'Alegreya',Georgia,serif}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.press{transition:transform 120ms ease-out,background-color 160ms ease-out}
+.press:active{transform:scale(.97)}
+</style>
+</helmet>
+<div class="sans" style="width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #251C36; color: #FCFBFD; display: flex; flex-direction: column; padding: 56px 24px 32px; overflow-x: clip">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+    <div style="display: flex; gap: 6px" aria-label="Paso 1 de 4 del recorrido">
+      <span style="width: 20px; height: 4px; border-radius: 2px; background: #F2A541"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #5C5172"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #5C5172"></span>
+      <span style="width: 8px; height: 4px; border-radius: 2px; background: #5C5172"></span>
+    </div>
+    <a href="Inicio.dc.html" class="press" style="display: flex; align-items: center; height: 44px; padding: 0 4px; text-decoration: none; font-size: 17px; font-weight: 700">Saltar</a>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px">
+    <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 5.5 6.6 5.5 11.3a5.5 5.5 0 0 1-11 0c0-2.4 1.3-4.2 2.6-5.6.2 1.6.9 2.7 2 3.2-.4-3 .3-6 .9-8.9z" fill="#F2A541"></path><path d="M12 12.5c.3 1.3 2.2 2.4 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-1.5.9-2.6 2.2-4.1z" fill="#FCE3B0"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span class="tnum" style="font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">3.875</span>
+      <span style="font-size: 20px; line-height: 1.3; font-weight: 500">almas acompañadas hoy</span>
+    </div>
+    <p class="serif" style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; text-wrap: pretty">Cada día parten unas 170.000 personas. Queremos acompañar a cada una con una ofrenda.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
+      <div style="height: 6px; border-radius: 3px; background: #3C3152; overflow: hidden">
+        <div style="width: 2.3%; height: 100%; background: #F2A541"></div>
+      </div>
+      <div class="tnum" style="display: flex; justify-content: space-between; font-size: 15px; color: #CFC7DC">
+        <span>2,3 % de la meta de hoy</span>
+        <span>1.240 personas rezando</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #B6ADC6">Cifras de la comunidad: ejemplo. Partidas por día: estimación ONU DESA.</p>
+    <a href="Pregunta.dc.html" class="press" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #FCFBFD; color: #251C36; text-decoration: none; font-weight: 700; font-size: 17px">Seguir</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
