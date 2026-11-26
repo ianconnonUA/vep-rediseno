@@ -6680,9 +6680,11 @@
           {
             role: "dialog",
             "aria-label": w.title,
-            className: "vep-sheet",
+            className: "vep-sheet vep-scroll",
             style: {
               position: "relative",
+              maxHeight: "88dvh",
+              overflowY: "auto",
               background: "#FCFBFD",
               borderRadius: "24px 24px 0 0",
               padding: "12px 24px 32px",
